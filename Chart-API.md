@@ -1,6 +1,6 @@
 The Chart API allows accessing front-page experiences.
 
-== Get Front-Page Experiences ==
+## Get Front-Page Experiences
 ```cs
 ChartsResponse resp = await ChartsAPI.GetFrontPageExperiencesAsync([session], [cursor]);
 ```
