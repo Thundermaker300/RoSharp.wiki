@@ -14,7 +14,10 @@ await Session.LoginAsync(code);
 // If successful, the session is now logged in and can be used for API that requires authentication.
 Console.WriteLine(session.API.User.Username); // Print the name of the user that is authenticated.
 ```
-It is not recommended to store ROBLOSECURITY codes directly in the source.
+It is not recommended to store ROBLOSECURITY codes directly in the source, especially if your code will eventually be public to anyone other than yourself. Please keep this in mind and keep your ROBLOSECURITY code in a safe place.
+
+## Caching
+RoSharp uses an internal caching system for most APIs, which means that the API will not update once it is initially accessed. To counter this, the APIs that perform this caching behavior all have a `RefreshAsync()` method that will force all API within the class to be refreshed. This should not cause a problem, however keep in mind that the API will need to be refreshed if a different person or program is modifying data on the Roblox website.
 
 ## Get User Information
 ```cs
