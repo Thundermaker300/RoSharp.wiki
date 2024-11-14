@@ -21,9 +21,9 @@ RoSharp uses an internal caching system for most APIs, which means that the API 
 
 ## Get User Information
 ```cs
-User user = User.FromId(userIdHere, sessionHere);
+User user = await User.FromId(userIdHere, sessionHere);
 // OR
-User user = User.FromUsername(usernameHere, sessionHere);
+User user = await User.FromUsername(usernameHere, sessionHere);
 
 Console.WriteLine(user.Username);
 ```
@@ -31,16 +31,16 @@ Console.WriteLine(user.Username);
 ## Groups
 ```cs
 // Get Group information
-Group group = Group.FromId(groupIdHere, sessionHere);
+Group group = await Group.FromId(groupIdHere, sessionHere);
 Console.WriteLine(group.Name);
 
 // Get user's role in a group
-Role? userRole = group.MemberManager.GetRoleInGroup(userObjectHere); // Object can be substituted for ID and/or username.
+Role? userRole = await group.MemberManager.GetRoleInGroupAsync(userObjectHere); // Object can be substituted for ID and/or username.
 if (role != null)
 {
     Console.WriteLine(role.Name);
 }
 
 // Set user's role in group
-group.MemberManager.SetRankAsync(userObjectHere, roleObjectHere); // Objects can be substituted for UserId/Username and Role name/ID.
+await group.MemberManager.SetRankAsync(userObjectHere, roleObjectHere); // Objects can be substituted for UserId/Username and Role name/ID.
 ```
