@@ -1,0 +1,22 @@
+The Price Floor API allows accessing data about Roblox price floors.
+
+## Get Price Floors
+```cs
+ReadOnlyDictionary<AssetType, int> priceFloors = await PriceFloorAPI.GetPriceFloorsAsync(<session>);
+foreach (KeyValuePair<AssetType, int> floor in priceFloors)
+{
+    Console.WriteLine($"{floor.Key} : {floor.Value}");
+}
+```
+This code sample will retrieve and log the price floor for all asset types that have a price floor.
+
+The session is required as price floor data is unavailable without an authenticated user.
+
+## Get Price Floor for AssetType
+```cs
+int? cost = await PriceFloorAPI.GetPriceFloorForTypeAsync(<assetType>, <session>);
+Console.WriteLine(cost);
+```
+This code sample will retrieve and log the price floor for the given asset type. Note that the return value is a nullable int since some asset types (eg. Animations) do not have a price floor.
+
+The session is required as price floor data is unavailable without an authenticated user.
