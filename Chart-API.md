@@ -7,6 +7,8 @@ ChartsResponse resp = await ChartsAPI.GetFrontPageExperiencesAsync([session], [c
 This API returns a `ChartsResponse` class which contains a list of front-page categories (`ChartCategory` classes) as well as a "next page token" which can be used in the API as the "cursor" parameter to load the next page of experiences. Each `ChartCategory` class contains details about the category and a list of experience IDs in that category.
 
 The following example lists each category and the experiences within the category. This sample makes use of the `ForEachExperienceAsync` method. Keep in mind that this method converts each experience ID to an `Experience` class, which makes an API call. As such, this API member takes time (usually about a second per experience). However, since there is no limit in the code sample below, it'll take _a lot_ of time.
+
+Please also keep in mind that this code sample **_DOES NOT_** respect Roblox's ratelimiting. You need to perform your own method of ensuring that this rate-limit is not hit, usually by introducing custom delays.
 ```cs
 Session session = new Session();
 await session.LoginAsync(myCode);
