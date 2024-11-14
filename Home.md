@@ -1,7 +1,7 @@
 Welcome to the RoSharp wiki!
 
-## Error catching
-The below code is sample code and does not use proper error catching methods. Note that Roblox's API can fail for various reasons and try/catch statements should be used to account for this.
+## Disclaimer
+The code samples present on this wiki are meant to show how the RoSharp framework is used. This wiki has various shortcomings in the actual coding environment, such as error catching. Roblox's API can fail for various reasons, including outages, too many requests, etc. The samples provided on this wiki are **samples**, and do not account for these occurrences. Please write your code accordingly.
 
 ## Authentication
 Most APIs require authentication. RoSharp handles this in the form of `Session` objects. The following uses the ROBLOSECURITY token to log in to Roblox.
