@@ -20,6 +20,8 @@ It is not recommended to store ROBLOSECURITY codes directly in the source, espec
 RoSharp uses an internal caching system for most APIs, which means that the API will not update once it is initially accessed. To counter this, the APIs that perform this caching behavior all have a `RefreshAsync()` method that will force all API within the class to be refreshed. This should not cause a problem, however keep in mind that the API will need to be refreshed if a different person or program is modifying data on the Roblox website.
 
 ## Get User Information
+> [!TIP]
+> Does your program only authenticate one user? Check out [Global Sessions](https://github.com/Thundermaker300/RoSharp/wiki/Global-Sessions).
 ```cs
 User user = await User.FromId(userIdHere, sessionHere);
 // OR
