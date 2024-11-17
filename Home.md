@@ -34,13 +34,16 @@ Console.WriteLine(user.Username);
 Group group = await Group.FromId(groupIdHere, sessionHere);
 Console.WriteLine(group.Name);
 
+// Get the member manager for the below examples
+MemberManager members = await group.GetMemberManagerAsync();
+
 // Get user's role in a group
-Role? userRole = await group.MemberManager.GetRoleInGroupAsync(userObjectHere); // Object can be substituted for ID and/or username.
+Role? userRole = await members.GetRoleInGroupAsync(userObjectHere); // Object can be substituted for ID and/or username.
 if (role != null)
 {
     Console.WriteLine(role.Name);
 }
 
 // Set user's role in group
-await group.MemberManager.SetRankAsync(userObjectHere, roleObjectHere); // Objects can be substituted for UserId/Username and Role name/ID.
+await members.SetRankAsync(userObjectHere, roleObjectHere); // Objects can be substituted for UserId/Username and Role name/ID.
 ```
