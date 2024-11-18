@@ -54,6 +54,8 @@ What you will notice if you use this code sample is that the value doesn't chang
 However, what if we expect it to change? What if a group member joins while this code is running and we don't detect it?
 
 To counter this, the APIs that perform this caching behavior all have a `RefreshAsync()` method that will force all API within the class to be refreshed. Take the below code sample, which is the same as above except one line has been added.
+> [!WARNING]
+> The `RefreshAsync()` method makes at least once (sometimes multiple) requests to the Roblox API depending on the API type. These requests take time and can trigger Roblox's rate-limit. Keep this in mind when using it.
 ```cs
 for (int i = 0; i < 10; i++)
 {
