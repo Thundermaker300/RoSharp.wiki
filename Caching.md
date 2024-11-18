@@ -34,6 +34,8 @@ And the output:
 ```
 Note the first attempt took nearly 3/10ths of a second! This is very time consuming for programs. However, notice that every action after took **no time at all**. This is because of the caching behavior avoided making more HTTP requests. This is the case even if the class is accessed _hours_ later.
 
+This behavior not only speeds up your program if you have to access the same data in different locations, but this also helps to limit the amount of requests going to Roblox's site, which dramatically decreases the chance of hitting their rate-limit and getting temporarily blacklisted.
+
 ## Drawbacks
 What if we expect the data to change? Let's modify the example above to check group members every 5 seconds.
 ```cs
