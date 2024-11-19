@@ -2,6 +2,10 @@ The Price Floor API allows accessing data about Roblox price floors.
 
 ## Get Price Floors
 ```cs
+using RoSharp;
+using RoSharp.API;
+using RoSharp.Enums;
+
 ReadOnlyDictionary<AssetType, int> priceFloors = await PriceFloorAPI.GetPriceFloorsAsync(<session>);
 foreach (KeyValuePair<AssetType, int> floor in priceFloors)
 {
@@ -14,6 +18,10 @@ The session is required as price floor data is unavailable without an authentica
 
 ## Get Price Floor for AssetType
 ```cs
+using RoSharp;
+using RoSharp.API;
+using RoSharp.Enums;
+
 int? cost = await PriceFloorAPI.GetPriceFloorForTypeAsync(<assetType>, <session>);
 Console.WriteLine(cost);
 ```
