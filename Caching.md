@@ -11,6 +11,11 @@ The following APIs do not cache and will _always_ make an HTTP request when call
 ## Benefits
 The following code sample highlights the benefits of RoSharp's caching system.
 ```cs
+using System.Diagnostics;
+using RoSharp;
+using RoSharp.API;
+using RoSharp.API.Groups;
+
 for (int i = 0; i < 10; i++)
 {
     // Start a stopwatch to keep track of time consumption.
@@ -47,6 +52,11 @@ This behavior not only speeds up your program if you have to access the same dat
 ## Drawbacks
 What if we expect the data to change? Let's modify the example above to check group members every 5 seconds.
 ```cs
+using System.Diagnostics;
+using RoSharp;
+using RoSharp.API;
+using RoSharp.API.Groups;
+
 for (int i = 0; i < 10; i++)
 {
     // Perform time-consuming tasks and log the amount of members in the group.
@@ -65,6 +75,11 @@ To counter this, the APIs that perform this caching behavior all have a `Refresh
 > [!WARNING]
 > The `RefreshAsync()` method makes at least once (sometimes multiple) requests to the Roblox API depending on the API type. These requests take time and can trigger Roblox's rate-limit if `RefreshAsync()` is called multiple times in a short time period. Keep this in mind when using it.
 ```cs
+using System.Diagnostics;
+using RoSharp;
+using RoSharp.API;
+using RoSharp.API.Groups;
+
 for (int i = 0; i < 10; i++)
 {
     // Perform time-consuming tasks and log the amount of members in the group.
