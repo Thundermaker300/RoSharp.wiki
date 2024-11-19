@@ -2,6 +2,9 @@
 
 ## Assignment
 ```cs
+using RoSharp;
+using RoSharp.Utility;
+
 Session session = new Session();
 await session.LoginAsync(<roblosecurity code>);
 
@@ -16,6 +19,9 @@ If an API member is not provided a session, it will default to using the global 
 
 ## De-Assignment
 ```cs
+using RoSharp;
+using RoSharp.Utility;
+
 GlobalSession.Unassign()
 ```
 This API member removes the assigned global session.
@@ -23,5 +29,9 @@ This API member removes the assigned global session.
 ## Using global session
 Most API do not _require_ a session to be passed as a parameter. In these cases, a session just shouldn't be provided and the system will automatically use the global session. However, APIs such as the [PriceFloorAPI](https://github.com/Thundermaker300/RoSharp/wiki/Price-Floor-API)'s methods require a session parameter. In these cases, `null` can be provided instead.
 ```cs
+using RoSharp;
+using RoSharp.API;
+using RoSharp.Enums;
+
 int? priceForBodyAssets = await PriceFloorAPI.GetPriceFloorForTypeAsync(AssetType.Body, null)
 ```
