@@ -10,6 +10,9 @@ The following example lists each category and the experiences within the categor
 
 Please also keep in mind that this code sample **_DOES NOT_** respect Roblox's ratelimiting. You need to perform your own method of ensuring that this rate-limit is not hit, usually by introducing custom delays. The `ForEachExperienceAsync` method aids in this by providing two optional parameters, `limit` and `startAt`, to control how many experiences are listed and where to start at in the list.
 ```cs
+using RoSharp;
+using RoSharp.API;
+
 Session session = new Session();
 await session.LoginAsync(myCode);
 
