@@ -1,4 +1,10 @@
-RoSharp uses an internal caching system for most APIs, which means that the API will not update once it is initially accessed. This syahas its benefits and drawbacks, as listed below.
+RoSharp uses an internal caching system for most APIs, which means that the API will not update once it is initially accessed. This system has its benefits and drawbacks, as listed below.
+
+## Exceptions
+The following APIs do not cache and will _always_ make an HTTP request when called:
+* Any API method that returns a `PageResponse<T>` class. These APIs paginate the Roblox API and thus make a new request each call.
+* Any API method that retrieves a thumbnail URL from Roblox.
+* Any other API that says in its documentation that it does not cache.
 
 ## Benefits
 The following code sample highlights the benefits of RoSharp's caching system.
