@@ -3,7 +3,7 @@ RoSharp uses an internal caching system for most APIs, which means that the API 
 ## Exceptions
 The following APIs do not cache and will _always_ make an HTTP request when called:
 * Any API method that returns a `PageResponse<T>` class. These APIs paginate the Roblox API and thus make a new request each call.
-* Any API method that retrieves a thumbnail URL from Roblox.
+* Any API method that retrieves a thumbnail URL from Roblox, such as `Asset.GetThumbnailAsync(ThumbnailSize)`.
 * Any other API that says in its documentation that it does not cache.
 
 ## Benefits
