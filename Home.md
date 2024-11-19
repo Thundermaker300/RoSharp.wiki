@@ -6,6 +6,8 @@ The code samples present on this wiki are meant to show how the RoSharp framewor
 ## Authentication
 Most APIs require authentication. RoSharp handles this in the form of `Session` objects. The following uses the ROBLOSECURITY token to log in to Roblox.
 ```cs
+using RoSharp;
+
 string code = "<roblosecurity code here>";
 
 Session session = new Session();
@@ -23,6 +25,9 @@ RoSharp uses an internal caching system for most APIs, which means that the API 
 
 ## Get User Information
 ```cs
+using RoSharp;
+using RoSharp.API;
+
 // Authentication is optional for this example and the session does not need to be provided. However, not all information is available to an unauthorized viewer.
 
 User user = await User.FromId(userIdHere, sessionHere);
@@ -34,6 +39,10 @@ Console.WriteLine(user.Username);
 
 ## Groups
 ```cs
+using RoSharp;
+using RoSharp.API;
+using RoSharp.API.Groups;
+
 // Get Group information
 Group group = await Group.FromId(groupIdHere, sessionHere);
 Console.WriteLine(group.Name);
