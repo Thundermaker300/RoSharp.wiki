@@ -44,7 +44,7 @@ using RoSharp.API;
 using RoSharp.API.Communities;
 
 // Get Community information
-Community community = await Community.FromId(groupIdHere, sessionHere);
+Community community = await Community.FromId(communityIdHere, sessionHere);
 Console.WriteLine(community.Name);
 
 // Get the member manager for the below examples
