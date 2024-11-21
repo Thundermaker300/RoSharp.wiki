@@ -37,26 +37,26 @@ User user = await User.FromUsername(usernameHere, sessionHere);
 Console.WriteLine(user.Username);
 ```
 
-## Groups
+## Communities
 ```cs
 using RoSharp;
 using RoSharp.API;
-using RoSharp.API.Groups;
+using RoSharp.API.Communities;
 
-// Get Group information
-Group group = await Group.FromId(groupIdHere, sessionHere);
-Console.WriteLine(group.Name);
+// Get Community information
+Community community = await Community.FromId(groupIdHere, sessionHere);
+Console.WriteLine(community.Name);
 
 // Get the member manager for the below examples
-MemberManager members = await group.GetMemberManagerAsync();
+MemberManager members = await community.GetMemberManagerAsync();
 
-// Get user's role in a group
-Role? userRole = await members.GetRoleInGroupAsync(userObjectHere); // Object can be substituted for ID and/or username.
+// Get user's role in a community
+Role? userRole = await members.GetRoleInCommunityAsync(userObjectHere); // Object can be substituted for ID and/or username.
 if (role != null)
 {
     Console.WriteLine(role.Name);
 }
 
-// Set user's role in group
+// Set user's role in community
 await members.SetRankAsync(userObjectHere, roleObjectHere); // Objects can be substituted for UserId/Username and Role name/ID.
 ```
