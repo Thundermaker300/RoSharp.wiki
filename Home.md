@@ -60,3 +60,21 @@ if (role != null)
 // Set user's role in community
 await members.SetRankAsync(userObjectHere, roleObjectHere); // Objects can be substituted for UserId/Username and Role name/ID.
 ```
+
+### Delete Scam Posts
+The following code segment deletes the most recent 100 posts on the community wall that contain the word "ROBUX" (in any capitalization).
+
+```
+using RoSharp;
+using RoSharp.Communities;
+
+Community community = await Community.FromId(<groupId>, <session>);
+foreach (CommunityPost post in await community.GetPostsAsync())
+{
+    if (post.Text.Contains("ROBUX", StringComparison.OrdinalIgnoreCase))
+    {
+        await community.DeletePostAsync(post);
+        Console.WriteLine($"Deletd Post: {post.PostId} by UserId {post.PosterId}");
+    }
+}
+```
