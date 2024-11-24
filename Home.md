@@ -64,7 +64,7 @@ await members.SetRankAsync(userObjectHere, roleObjectHere); // Objects can be su
 ### Delete Scam Posts
 The following code segment deletes the most recent 100 posts on the community wall that contain the word "ROBUX" (in any capitalization).
 
-```
+```cs
 using RoSharp;
 using RoSharp.Communities;
 
