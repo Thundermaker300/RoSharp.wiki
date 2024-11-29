@@ -1,8 +1,8 @@
-The Chart API allows accessing front-page experiences.
+The Game API allows accessing front-page experiences.
 
 ## Get Front-Page Experiences
 ```cs
-ChartsResponse resp = await ChartsAPI.GetFrontPageExperiencesAsync([session], [cursor]);
+ChartsResponse resp = await GameAPI.GetFrontPageExperiencesAsync([session], [cursor]);
 ```
 This API returns a `ChartsResponse` class which contains a list of front-page categories (`ChartCategory` classes) as well as a "next page token" which can be used in the API as the "cursor" parameter to load the next page of experiences. Each `ChartCategory` class contains details about the category and a list of experience IDs in that category.
 
@@ -19,7 +19,7 @@ await session.LoginAsync(myCode);
 string? cursor = null;
 while (true)
 {
-    ChartsResponse resp = await ChartsAPI.GetFrontPageExperiencesAsync(session, cursor);
+    ChartsResponse resp = await GameAPI.GetFrontPageExperiencesAsync(session, cursor);
 
     foreach (var cat in resp.Categories)
     {
