@@ -20,6 +20,7 @@ await Session.LoginAsync(code); // Awaited as we sign into Roblox.
 // If successful, the session is now logged in and can be used for API that requires authentication.
 Console.WriteLine(session.API.User.Username); // Print the name of the user that is authenticated.
 ```
+
 It is not recommended to store .ROBLOSECURITY codes directly in the source, especially if your code will eventually be public to anyone other than yourself. Please keep this in mind and keep your .ROBLOSECURITY code in a safe place.
 
 ### API Key
@@ -32,6 +33,7 @@ string apiKey = "<api key here>";
 Session session = new Session();
 sesh.SetAPIKey(apiKey); // Does not need awaited as there's no async operation, it just sets the API key internally.
 ```
+
 It is not recommended to store API keys directly in the source, especially if your code will eventually be public to anyone other than yourself. Please keep this in mind and keep your API keys in a safe place.
 
 Roblox will automatically de-activate any API keys that are not used in 60 days. There is no way around this. If your program does not run regularly, it is encouraged to "ping" an API member with the API key in order to keep it active.
