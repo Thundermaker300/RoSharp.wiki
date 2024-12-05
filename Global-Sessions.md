@@ -13,7 +13,7 @@ GlobalSession.AssignSession(session);
 // Access the assigned session
 Console.WriteLine(GlobalSession.Assigned.API.User.Name); // Output the authenticated user's username, by accessing the assigned session in the GlobalSession.
 ```
-The session created above is now the session that will be used for API members. Global sessions must not be null and _must have already called `LoginAsync` and successfully authenticated_.
+The session created above is now the session that will be used for API members. Global sessions must not be null and _must have already called `LoginAsync` and successfully authenticated, OR have an API key attached through the `SetAPIKey` method_.
 
 If an API member is not provided a session, it will default to using the global session. A different session can still be provided to API members and that session will be used over the global session.
 
