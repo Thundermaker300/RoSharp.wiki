@@ -15,7 +15,7 @@ Most APIs require authentication. RoSharp handles this in the form of `Session` 
 ```cs
 using RoSharp;
 
-string code = "<roblosecurity code here>";
+string code = ".ROBLOSECURITY_CODE_HERE";
 
 Session session = new Session();
 await Session.LoginAsync(code); // Awaited as we sign into Roblox.
@@ -31,7 +31,7 @@ If your program relies solely on APIs that use Roblox's Cloud API + API Keys, au
 ```cs
 using RoSharp;
 
-string apiKey = "<api key here>";
+string apiKey = "API_KEY_HERE";
 
 Session session = new Session();
 sesh.SetAPIKey(apiKey); // Does not need awaited as there's no async operation, it just sets the API key internally.
