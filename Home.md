@@ -52,9 +52,9 @@ using RoSharp.API;
 
 // Authentication is optional for this example and the session does not need to be provided. However, not all information is available to an unauthorized viewer.
 
-User user = await User.FromId(userIdHere, sessionHere);
+User user = await User.FromId(USER_ID_HERE, SESSION_HERE);
 // OR
-User user = await User.FromUsername(usernameHere, sessionHere);
+User user = await User.FromUsername(USERNAME_HERE, SESSION_HERE);
 
 Console.WriteLine(user.Username);
 ```
@@ -66,7 +66,7 @@ using RoSharp.API;
 using RoSharp.API.Communities;
 
 // Get Community information
-Community community = await Community.FromId(communityIdHere, sessionHere);
+Community community = await Community.FromId(COMMUNITY_ID_HERE, SESSION_HERE);
 Console.WriteLine(community.Name);
 
 // Get the member manager for the below examples
@@ -80,7 +80,7 @@ if (role != null)
 }
 
 // Set user's role in community
-await members.SetRankAsync(userObjectHere, roleObjectHere); // Objects can be substituted for UserId/Username and Role name/ID.
+await members.SetRankAsync(USER_HERE, ROLE_OBJECT_HERE); // Objects can be substituted for UserId/Username and Role name/ID.
 ```
 
 #### Delete Scam Posts
@@ -90,7 +90,7 @@ The following code segment deletes the most recent 100 posts on the community wa
 using RoSharp;
 using RoSharp.Communities;
 
-Community community = await Community.FromId(<groupId>, <session>);
+Community community = await Community.FromId(COMMUNITY_ID_HERE, SESSION_HERE);
 foreach (CommunityPost post in await community.GetPostsAsync())
 {
     if (post.Text.Contains("ROBUX", StringComparison.OrdinalIgnoreCase))
