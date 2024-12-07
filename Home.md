@@ -1,5 +1,6 @@
 > [!WARNING]
 > This wiki is **work in progress** and _may be outdated_. If you'd like to help out, please feel free to let me know on Discord! -Thunder
+
 Welcome to the RoSharp wiki!
 
 ## Disclaimer
