@@ -18,10 +18,10 @@ using RoSharp;
 string code = ".ROBLOSECURITY_CODE_HERE";
 
 Session session = new Session();
-await Session.LoginAsync(code); // Awaited as we sign into Roblox.
+await session.LoginAsync(code); // Awaited as we sign into Roblox.
 
 // If successful, the session is now logged in and can be used for API that requires authentication.
-Console.WriteLine(session.API.User.Username); // Print the name of the user that is authenticated.
+Console.WriteLine(session.AuthUser.Username); // Print the name of the user that is authenticated.
 ```
 
 It is not recommended to store .ROBLOSECURITY codes directly in the source, especially if your code will eventually be public to anyone other than yourself. Please keep this in mind and keep your .ROBLOSECURITY code in a safe place.
@@ -34,7 +34,7 @@ using RoSharp;
 string apiKey = "API_KEY_HERE";
 
 Session session = new Session();
-sesh.SetAPIKey(apiKey); // Does not need awaited as there's no async operation, it just sets the API key internally.
+session.SetAPIKey(apiKey); // Does not need awaited as there's no async operation, it just sets the API key internally.
 ```
 
 It is not recommended to store API keys directly in the source, especially if your code will eventually be public to anyone other than yourself. Please keep this in mind and keep your API keys in a safe place.
@@ -74,9 +74,9 @@ MemberManager members = await community.GetMemberManagerAsync();
 
 // Get user's role in a community
 Role? userRole = await members.GetRoleInCommunityAsync(USER_HERE); // Object can be substituted for ID and/or username.
-if (role != null)
+if (userRole != null)
 {
-    Console.WriteLine(role.Name);
+    Console.WriteLine(userRole.Name);
 }
 
 // Set user's role in community
