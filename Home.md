@@ -73,7 +73,7 @@ Console.WriteLine(community.Name);
 MemberManager members = await community.GetMemberManagerAsync();
 
 // Get user's role in a community
-Role? userRole = await members.GetRoleInCommunityAsync(userObjectHere); // Object can be substituted for ID and/or username.
+Role? userRole = await members.GetRoleInCommunityAsync(USER_HERE); // Object can be substituted for ID and/or username.
 if (role != null)
 {
     Console.WriteLine(role.Name);
