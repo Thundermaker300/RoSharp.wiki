@@ -17,6 +17,9 @@ The session created above is now the session that will be used for API members. 
 
 If an API member is not provided a session, it will default to using the global session. A different session can still be provided to API members and that session will be used over the global session.
 
+> [!WARNING]
+> If a global session is not assigned when an object, such as an `Experience` is created (such as from `Experience.FromId`), it will **__NOT__** be added to the instance if a global session is assigned later. It is encouraged to assign the session globally _before_ creating any instances.
+
 ## De-Assignment
 ```cs
 using RoSharp;
