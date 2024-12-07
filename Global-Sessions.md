@@ -6,7 +6,7 @@ using RoSharp;
 using RoSharp.Utility;
 
 Session session = new Session();
-await session.LoginAsync(<roblosecurity code>);
+await session.LoginAsync(".ROBLOSECURITY_CODE_HERE");
 
 GlobalSession.AssignSession(session);
 
