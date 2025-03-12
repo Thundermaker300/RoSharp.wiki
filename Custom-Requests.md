@@ -14,7 +14,7 @@ HttpResponseMessage response = await HttpManager.SendAsync(sesh, message);
 Console.WriteLine(await response.Content.ReadAsStringAsync());
 ```
 
-Sessions are optional and can be `null`. If the session is `null`, the assigned [global session](https://github.com/Thundermaker300/RoSharp/wiki/Global-Sessions) will be used if assigned.
+Sessions are optional and can be `null`. If the session is `null`, the assigned [global session](https://github.com/Thundermaker300/RoSharp/wiki/Global-Sessions) will be used if assigned. Otherwise, no authentication will be sent.
 
 ## Retry behavior
 By default, every request type through the HttpManager (except for `GET`) is sent twice. The first time is purely to obtain the `X-CSRF-TOKEN` if not already available. This token refreshes every couple of minutes but can be obtained from any HTTP request, and is required to perform any non-GET operations on the website.
