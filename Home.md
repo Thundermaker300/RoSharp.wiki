@@ -34,7 +34,9 @@ using RoSharp;
 string apiKey = "API_KEY_HERE";
 
 Session session = new Session();
-session.SetAPIKey(apiKey); // Does not need awaited as there's no async operation, it just sets the API key internally.
+await session.LoginWithAPIKeyAsync(apiKey);
+
+// Please note that only certain API are available with API Keys at this time. More support soon.
 ```
 
 It is not recommended to store API keys directly in the source, especially if your code will eventually be public to anyone other than yourself. Please keep this in mind and keep your API keys in a safe place.
@@ -72,31 +74,20 @@ Console.WriteLine(community.Name);
 // Get the member manager for the below examples
 MemberManager members = await community.GetMemberManagerAsync();
 
-// Get user's role in a community
+// Get user's highest role in a community
 Role? userRole = await members.GetRoleInCommunityAsync(USER_HERE); // Object can be substituted for ID and/or username.
 if (userRole != null)
 {
     Console.WriteLine(userRole.Name);
 }
 
-// Set user's role in community
-await members.SetRankAsync(USER_HERE, ROLE_OBJECT_HERE); // Objects can be substituted for UserId/Username and Role name/ID.
-```
-
-#### Delete Scam Posts
-The following code segment deletes the most recent 100 posts on the community wall that contain the word "ROBUX" (in any capitalization).
-
-```cs
-using RoSharp;
-using RoSharp.Communities;
-
-Community community = await Community.FromId(COMMUNITY_ID_HERE, SESSION_HERE);
-foreach (CommunityPost post in await community.GetPostsAsync())
+// Add a role to a user
+// Must access the role manager to get all the roles in the group.
+RoleManager roleManager = await community.GetRoleManagerAsync();
+Role? role = roleManager.GetRole(ROLE_NAME);
+if (role != null)
 {
-    if (post.Text.Contains("ROBUX", StringComparison.OrdinalIgnoreCase))
-    {
-        await community.DeletePostAsync(post);
-        Console.WriteLine($"Deletd Post: {post.PostId} by UserId {post.PosterId}");
-    }
+    await members.AddRoleAsync(USER_HERE, role); // User object can be substituted for UserId/Username.
+    // Other method to remove role: RemoveRoleAsync
 }
 ```
