@@ -2,7 +2,7 @@ The Game API allows accessing front-page experiences.
 
 ## Get Front-Page Experiences
 ```cs
-ChartsResponse resp = await GameAPI.GetFrontPageExperiencesAsync([session], [cursor]);
+ChartsResponse resp = await GameAPI.GetFrontPageExperiencesAsync([session], [options], [cursor]);
 ```
 This API returns a `ChartsResponse` class which contains a list of front-page categories (`ChartCategory` classes) as well as a "next page token" which can be used in the API as the "cursor" parameter to load the next page of experiences. Each `ChartCategory` class contains details about the category and a list of experience IDs in that category.
 
@@ -14,12 +14,12 @@ using RoSharp;
 using RoSharp.API;
 
 Session session = new Session();
-await session.LoginAsync(myCode);
+await session.LoginAsync(<token here>);
 
 string? cursor = null;
 while (true)
 {
-    ChartsResponse resp = await GameAPI.GetFrontPageExperiencesAsync(session, cursor);
+    ChartsResponse resp = await GameAPI.GetFrontPageExperiencesAsync(session, cursor: cursor);
 
     foreach (var cat in resp.Categories)
     {
