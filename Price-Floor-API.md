@@ -2,9 +2,9 @@ The Price Floor APIs within the Marketplace API allows accessing data about Robl
 
 ## Get Price Floors
 ```cs
-using RoSharp;
 using RoSharp.API;
 using RoSharp.Enums;
+using System.Collections.ObjectModel;
 
 ReadOnlyDictionary<AssetType, int> priceFloors = await MarketplaceAPI.GetPriceFloorsAsync(<session>);
 foreach (KeyValuePair<AssetType, int> floor in priceFloors)
@@ -22,7 +22,7 @@ using RoSharp;
 using RoSharp.API;
 using RoSharp.Enums;
 
-int? cost = await MarketplaceAPI.GetPriceFloorForTypeAsync(<assetType>, <session>);
+int? cost = await MarketplaceAPI.GetPriceFloorForAssetTypeAsync(<assetType>, <session>);
 Console.WriteLine(cost);
 ```
 This code sample will retrieve and log the price floor for the given asset type. Note that the return value is a nullable int since some asset types (eg. Animations) do not have a price floor.
